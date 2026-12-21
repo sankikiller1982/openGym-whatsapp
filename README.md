@@ -1,13 +1,29 @@
-# FORJA — Creador de rutinas
+# openGym
 
-Aplicación web estática en español para preparar rutinas de gimnasio y compartirlas por WhatsApp. Está inspirada en la idea de una plataforma abierta de entrenamiento como [openGym](https://github.com/DuarteSantos8/openGym), con una implementación y una interfaz propias.
+This repository contains the openGym self-hosted fitness tracker, based on the
+upstream [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym)
+project, with an additional WhatsApp routine-sharing option.
 
-## Usar
+## Run the web app
 
-Abre `index.html` en un navegador moderno. No requiere instalación ni servidor: el catálogo permite añadir ejercicios, cambiar series y repeticiones, quitar movimientos y guardar la rutina localmente en el dispositivo. El botón de WhatsApp prepara un mensaje con la rutina y enlaces a los GIF de referencia.
+The complete self-hosting and deployment guide is in
+[`docs/SELF_HOSTING.md`](docs/SELF_HOSTING.md). For local frontend development:
 
-Los GIF se sirven desde URLs externas y necesitan conexión a Internet. WhatsApp comparte enlaces a los GIF dentro del texto; no adjunta los archivos GIF directamente.
+```sh
+cd frontend
+npm install
+npm run dev
+```
 
-## Publicar
+The app's routines include an existing share-link and import flow. In a routine's
+share menu, **WhatsApp** prepares a message with the routine's exercise details
+and animation links. WhatsApp sends the links as text; it does not attach the GIF
+files themselves. Exercise animations are served from the configured exercise
+media source, so shared animation links must be reachable by the recipient.
 
-El repositorio es estático y puede desplegarse en GitHub Pages o cualquier hosting de archivos estáticos. Para GitHub Pages, configura **Settings → Pages** para publicar desde la rama `main` y la raíz (`/`).
+## License and attribution
+
+This fork retains the upstream project's GNU Affero General Public License,
+copyright notices, and third-party notices. See [`LICENSE`](LICENSE) and
+[`NOTICE.md`](NOTICE.md). Changes in this fork are subject to the applicable
+license terms.
