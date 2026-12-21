@@ -1,0 +1,6 @@
+# Netlify build for the web app in frontend/.
+# Netlify only installs the root package.json, so the frontend's own
+# dependencies (Vite and friends) are installed here before building.
+[build]
+  command = "npm --prefix frontend ci && npm --prefix frontend run build"
+  publish = "frontend/dist"
