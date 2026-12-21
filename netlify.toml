@@ -1,0 +1,14 @@
+# Netlify build of the static, browser-only app: see scripts/netlify-build.sh.
+# Paths are relative to the repository root (the base directory).
+[build]
+  command = "bash scripts/netlify-build.sh"
+  publish = "frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The service worker must never be served stale, or new deploys are not picked up.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
